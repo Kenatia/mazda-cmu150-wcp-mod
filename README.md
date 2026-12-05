@@ -5,7 +5,7 @@ Enable native Wireless Apple CarPlay on compatible Mazda CMU150 hardware origina
 ## Compatibility
 
 - **Hardware:** Mazda CMU150
-- **Firmware:** `V74.00.324`
+- **Firmware:** `V74.00.324` & `V74.00.324`
 - **Status:** Successfully tested
 
 ## How It Works
