@@ -1,7 +1,7 @@
 #!/bin/sh
 # ==============================================================================
 # Project: Native Wireless CarPlay (WCP) Mod for Mazda CMU150
-# Target Firmware: V74.00.324
+# Target Firmware: V74.00.324 & 74.00.331
 # Author: Kenatia
 # Description: Installer / Uninstaller script for Wireless CarPlay on Legacy CMU.
 #              Features backup, autostart patching (avoids ublox.txt / DTC B119F),
@@ -36,10 +36,10 @@ abort_msg()
   exit "$2"
 }
 
-# --- 1. Check Firmware Version V74.00.324 ---
+# --- 1. Check Firmware Version V74.00.324 or V74.00.331 ---
 CMU_VER=$(grep '^JCI_SW_VER=' /jci/version.ini 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1)
-if [ "${CMU_VER}" != "74.00.324" ]; then
-  abort_msg "Only CMU firmware V74.00.324 is supported.\nCurrent version: V${CMU_VER}\nOperation cancelled.\nPlease remove USB." 1
+if [ "${CMU_VER}" != "74.00.324" ] && [ "${CMU_VER}" != "74.00.331" ]; then
+  abort_msg "Your CMU firmware is not supported.\nCurrent version: V${CMU_VER}\nOperation cancelled.\nPlease remove USB." 1
 fi
 
 # --- 2. Check Hardware via GPIO: only install on legacy CMU (0/0) ---
